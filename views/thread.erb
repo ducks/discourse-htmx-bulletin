@@ -1,0 +1,29 @@
+<div class="toolbar"><a class="action" href="#reply" hx-boost="false">Post Reply</a><%= erb :pages, layout: false %></div>
+<h2>Thread: <%= h @title %></h2>
+<% @posts.each do |p| %>
+<% user = profile(p["username"]); n = p["postNumber"]; @post = p %>
+<article id="post<%= n %>">
+<h3><a href="#post<%= n %>" hx-boost="false">#<%= n %></a><%= date p["createdAt"] %></h3>
+<div class="post">
+<aside class="author"><b><%= h p["username"] %></b>
+<small><%= h(user["title"] || (user["admin"] ? "Administrator" : "Registered User")) %></small>
+<% if user["avatar_template"] %><img width="64" height="64" alt="" src="<%= h URI.join(Forum::ROOT,user["avatar_template"].sub("{size}","64")) %>"><% end %>
+<% if user["created_at"] %><small>Join Date: <%= Time.iso8601(user["created_at"]).strftime("%b %Y") %></small><% end %>
+<% if user["post_count"] %><small>Posts: <%= number user["post_count"] %></small><% end %></aside>
+<div class="message"><div hx-disable><%= cooked p["cooked"] %></div>
+<% if user["signature"].to_s != "" %><hr><%= h user["signature"] %><% end %>
+<div class="controls"><%= erb :like, layout: false %>
+<% if @user && @topic["canReply"] %>
+<label><input form="compose" type="checkbox" name="quotes[]" value="<%= p['id'] %>">Multi-Quote</label>
+<a class="action quote" href="?<%= h URI.encode_www_form(request.GET.merge("quote" => p['id'])) %>#reply" hx-boost="false">Quote</a>
+<% end %></div></div></div></article>
+<% end %>
+<%= erb :pages, layout: false %>
+<h2 id="reply">Quick Reply</h2>
+<% if @user && @topic["canReply"] %>
+<form id="compose" method="post" action="<%= thread_path %>/reply" class="box pad"><%= csrf %>
+<input type="hidden" name="location" value="?<%= h URI.encode_www_form(request.GET.reject { |k,_| k == 'quote' }) %>">
+<% if params[:quote] %><label><input type="checkbox" name="quotes[]" value="<%= h params[:quote] %>" checked> Include selected quote</label><% end %>
+<label>Message<textarea name="raw" required></textarea></label>
+<input type="hidden" name="elapsed"><button>Post Quick Reply</button></form>
+<% else %><div class="box pad"><%= @user ? "Replies are closed." : '<a href="/login">Log in to reply</a>' %></div><% end %>

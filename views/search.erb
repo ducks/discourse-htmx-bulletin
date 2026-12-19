@@ -1,0 +1,7 @@
+<h2>Search Forums</h2>
+<form class="box pad" action="/search"><label>Keywords <input type="search" name="q" value="<%= h @query %>" minlength="3" required></label> <button>Search</button></form>
+<% if @results %>
+<h2>Search Results</h2>
+<div class="box"><% if @results.empty? %><p>No threads found.</p><% end %>
+<% @results.each do |t| %><p><a class="name" href="/thread/<%= t["id"] %>"><%= h t["title"] %></a></p><% end %></div>
+<% end %>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="htmx-config" content='{"historyCacheSize":0,"allowEval":false,"allowScriptTags":false}'>
+<title><%= h(@title || "Forum Index") %> - htmxBulletin</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/logo.svg">
+<script defer src="/htmx.js"></script><script defer src="/forum.js"></script>
+</head>
+<body id="top" hx-boost="true" hx-history="false">
+<header><a class="brand" href="/"><img src="/logo.svg" alt="" width="74" height="62">htmx<b>Bulletin</b></a>
+<div class="clock">Community Forums<br><small><%= Time.now.utc.strftime("%A, %B %-d, %Y") %></small></div></header>
+<main>
+<div class="bar">
+<div class="crumb"><a href="/">htmxBulletin Forums</a>
+<% if @category && @topic %> &raquo; <a href="/forum/<%= @category["id"] %>"><%= h @category["name"] %></a><% end %>
+<% if @title %><br><strong> &nbsp; &#8627; <%= h @title %></strong><% end %></div>
+<% if @user %>
+<form method="post" action="/logout"><%= csrf %>Welcome, <strong><%= h @user["username"] %></strong>. &nbsp; <button>Log Out</button></form>
+<% elsif @site && @site["localLoginEnabled"] %>
+<%= erb :credentials, layout: false %>
+<% end %></div>
+<nav><a href="/">Forum Index</a><a href="/latest">Latest Threads</a><a href="/search">Search</a><a href="/new">New Thread</a><a href="/#online">Who's Online</a></nav>
+<% if @notice %><p class="box"><%= h @notice %></p><% end %>
+<%= yield %>
+<div class="bottom"><a href="/">Forum Index</a> &nbsp; | &nbsp; <a href="#top" hx-boost="false">Top</a></div>
+</main>
+<footer>All times are GMT. The time now is <b><%= Time.now.utc.strftime("%I:%M %p") %></b>.<br>
+Powered by <b>Discourse</b>. Rendered with <b>HTMX</b>. Best viewed at 1024&times;768.</footer>
+</body></html>

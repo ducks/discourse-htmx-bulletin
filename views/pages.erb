@@ -1,0 +1,5 @@
+<div class="pages">
+<% if @pages["prev"] %><a href="<%= h @pages["prev"] %>">&laquo; <%= @page - 1 %></a><% end %>
+<b>Page <%= @page %></b>
+<% if @pages["next"] %><a href="<%= h @pages["next"] %>"><%= @page + 1 %> &raquo;</a><% end %>
+</div>

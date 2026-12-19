@@ -1,0 +1,13 @@
+<div class="toolbar"><a class="action" href="/new?forum=<%= @category&.dig('id') %>">New Thread</a><%= erb :pages, layout: false %></div>
+<h2><%= h @title %></h2>
+<table><colgroup><col class="icon"><col><col class="last"><col class="count"></colgroup><thead><tr><th colspan="2">Thread / Thread Starter</th><th>Last Post</th><th class="count">Replies</th></tr></thead>
+<tbody>
+<% @topics.each do |t| %>
+<tr><td class="icon"><%= folder(fresh?(t)) %></td>
+<td><a class="name" href="/thread/<%= t["id"] %>"><%= h t["title"] %></a>
+<small><%= h t["username"] %> &middot; <%= h @categories.dig(t["categoryId"],"name") %></small></td>
+<td class="last"><%= date t["bumpedAt"] %></td>
+<td class="count"><%= number(t["postsCount"] - 1) %></td></tr>
+<% end %></tbody></table>
+<% if @topics.empty? %><p class="box">There are no visible threads in this forum.</p><% end %>
+<%= erb :pages, layout: false %>

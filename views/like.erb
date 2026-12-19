@@ -1,0 +1,5 @@
+<form id="like-<%= @post["id"] %>" method="post" action="<%= thread_path %>/like/<%= @post["id"] %>" hx-post="<%= thread_path %>/like/<%= @post["id"] %>" hx-swap="outerHTML" hx-target="this">
+<%= number @post["likeCount"] %> likes
+<% if @user && @post["userId"] != @user["id"] %>
+<%= csrf %><input type="hidden" name="liked" value="<%= @post["liked"] %>">
+<button><%= @post["liked"] ? "Unlike" : "Like" %></button><% end %></form>

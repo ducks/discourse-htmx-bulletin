@@ -1,0 +1,22 @@
+<h2>Community Forums</h2>
+<table class="forums">
+<colgroup><col class="icon"><col><col class="last"><col class="count"></colgroup><thead><tr><th colspan="2">Forum</th><th>Last Post</th><th class="count">Threads</th></tr></thead>
+<tbody>
+<% @categories.values.sort_by { |c| -c["topicCount"].to_i }.each do |c| %>
+<% recent = @topics.select { |t| t["categoryId"] == c["id"] }; last = recent.first %>
+<tr><td class="icon"><%= folder(recent.any? { |t| fresh?(t) }) %></td>
+<td><a class="name" href="/forum/<%= c['id'] %>"><%= h c["name"] %></a>
+<% if last %><div class="excerpt"><%= h last["excerpt"] %></div><% end %></td>
+<td class="last"><% if last %><a href="/thread/<%= last["id"] %>"><%= h last["title"] %></a>
+<small><%= date last["bumpedAt"] %> <a class="jump" aria-label="Open thread" href="/thread/<%= last["id"] %>">&raquo;</a></small>
+<% else %><a href="/forum/<%= c["id"] %>">Browse forum</a><% end %></td>
+<td class="count"><%= number c["topicCount"] %></td></tr>
+<% end %>
+</tbody></table>
+<div class="legend"><%= folder(true) %> New posts &nbsp; <%= folder(false) %> No new posts</div>
+<h2 id="online">What's Going On?</h2>
+<section class="box"><h3>Currently Active Users</h3>
+<% names = @online.compact.uniq; guests = @online.count(nil) %>
+<p><span class="lamp"></span> <b><%= names.size %></b> members and <b><%= guests %></b> guests active on htmxBulletin in the last 15 minutes<%= h(" · " + names.join(", ")) unless names.empty? %></p>
+<% if @stats %><h3>htmxBulletin Statistics</h3>
+<p>Threads: <b><%= number @stats["topics_count"] %></b> &nbsp; Posts: <b><%= number @stats["posts_count"] %></b> &nbsp; Members: <b><%= number @stats["users_count"] %></b></p><% end %></section>

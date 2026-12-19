@@ -1,0 +1,11 @@
+<% if @user %>
+<h2>Post New Thread</h2>
+<form class="box pad" method="post" action="/new"><%= csrf %>
+<label>Forum <select name="forum" required>
+<% @categories.each_value do |c| next unless c["canCreateTopic"] %>
+<option value="<%= c["id"] %>" <%= 'selected' if @category == c %>><%= h c["name"] %></option>
+<% end %></select></label>
+<label>Title <input name="title" required></label>
+<label>Message<textarea required name="raw"></textarea></label>
+<input type="hidden" name="elapsed"><button>Submit New Thread</button></form>
+<% else %><%= erb :login, layout: false %><% end %>
